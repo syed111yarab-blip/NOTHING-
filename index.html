@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Hamsa🌕</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            background: #050505;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .stars-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+            z-index: -1;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+            cursor: pointer;
+            text-shadow: 0 0 15px #fff, 0 0 30px #ffeb3b;
+            user-select: none;
+        }
+
+        .timer-container {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .time-row { display: flex; gap: 15px; justify-content: center; }
+        .time-block { display: flex; flex-direction: column; min-width: 60px; }
+        .num { font-size: 1.8rem; font-weight: bold; color: #fff; }
+        .lab { font-size: 0.6rem; color: #666; margin-top: 5px; }
+
+        #music-status {
+            position: fixed;
+            bottom: 20px;
+            font-size: 0.7rem;
+            color: #444;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body onclick="startEverything()">
+
+    <div class="stars-bg"></div>
+
+    <div class="content">
+        <div style="font-size: 0.8rem; color: #aaa; letter-spacing: 2px;">THE WORLD GOT LUCKIER SINCE...</div>
+        
+        <h1 class="main-title">HAMSA🌕</h1>
+
+        <div class="timer-container">
+            <div style="color: #ffeb3b; font-size: 0.8rem; margin-bottom: 15px;">TIME SPENT ON EARTH</div>
+            <div class="time-row">
+                <div class="time-block"><span class="num" id="d">0</span><span class="lab">DAYS</span></div>
+                <div class="time-block"><span class="num" id="h">0</span><span class="lab">HOURS</span></div>
+                <div class="time-block"><span class="num" id="m">0</span><span class="lab">MINS</span></div>
+                <div class="time-block"><span class="num" id="s">0</span><span class="lab">SECS</span></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; color: #ff4081; font-size: 0.9rem;">I’ll give you all the love that one can! ❤️</div>
+    </div>
+
+    <div id="music-status">Tap anywhere for music 🎵</div>
+
+    <audio id="mySong" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const birthDate = new Date(2000, 5, 5, 0, 0, 0); 
+        let musicStarted = false;
+
+        function update() {
+            const now = new Date();
+            const diff = now - birthDate;
+            document.getElementById('d').innerText = Math.floor(diff / 86400000);
+            document.getElementById('h').innerText = Math.floor((diff / 3600000) % 24);
+            document.getElementById('m').innerText = Math.floor((diff / 60000) % 60);
+            document.getElementById('s').innerText = Math.floor((diff / 1000) % 60);
+        }
+
+        function startEverything() {
+            // Start Music
+            const audio = document.getElementById('mySong');
+            if (!musicStarted) {
+                audio.play();
+                musicStarted = true;
+                document.getElementById('music-status').style.display = 'none';
+            }
+
+            // Confetti Burst
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffeb3b', '#ffffff', '#ff4081']
+            });
+        }
+
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
